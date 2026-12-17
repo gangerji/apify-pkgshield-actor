@@ -1,5 +1,5 @@
 import { Actor } from 'apify';
-import { checkPackageTrust, detectSlopsquatting, auditManifest, validateToolInput } from './core.js';
+import { checkPackageTrust, detectSlopsquatting, auditManifest, checkInstallRisk, validateToolInput } from './core.js';
 
 // Pay-per-event: charge ONLY after a successful result has been stored.
 // Input errors and any thrown failure (4xx/5xx equivalent, e.g. upstream
@@ -11,6 +11,7 @@ const CHARGE_EVENTS = {
     'check-package': 'check-package',
     'check-slopsquat': 'check-slopsquat',
     'audit-manifest': 'audit-manifest',
+    'check-install-risk': 'check-install-risk',
 };
 
 // Accept the MCP tool names as aliases for the hyphenated modes.
@@ -18,12 +19,14 @@ const MODE_ALIASES = {
     check_package_trust: 'check-package',
     detect_slopsquatting: 'check-slopsquat',
     audit_dependency_manifest: 'audit-manifest',
+    check_install_risk: 'check-install-risk',
 };
 
 const TOOLS = {
     'check-package': { tool: 'check_package_trust', run: checkPackageTrust },
     'check-slopsquat': { tool: 'detect_slopsquatting', run: detectSlopsquatting },
     'audit-manifest': { tool: 'audit_dependency_manifest', run: auditManifest },
+    'check-install-risk': { tool: 'check_install_risk', run: checkInstallRisk },
 };
 
 async function chargeOnSuccess(mode) {
@@ -47,7 +50,7 @@ try {
     const mode = MODE_ALIASES[input.mode] ?? input.mode ?? 'check-package';
     const entry = TOOLS[mode];
     if (!entry) {
-        throw new Error(`unknown mode: ${mode} (expected check-package, check-slopsquat, or audit-manifest)`);
+        throw new Error(`unknown mode: ${mode} (expected check-package, check-slopsquat, audit-manifest, or check-install-risk)`);
     }
 
     // Validation throws on bad input before any work (and before charging).
