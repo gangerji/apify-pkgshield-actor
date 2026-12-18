@@ -36,6 +36,18 @@ Audits a whole `package.json` or `requirements.txt` (up to 50 dependencies):
 OSV vulnerabilities, license violations, slopsquat suspects, and a
 per-package action (`KEEP` / review / `REMOVE_OR_REPLACE`).
 
+### `check-install-risk` — `check_install_risk`
+Input: `{ "mode": "check-install-risk", "ecosystem": "npm", "name": "react" }`
+(optional `version` pins the check; defaults to latest.)
+
+Install-time execution risk from registry metadata only (tarballs/sdists are
+never downloaded or executed): npm lifecycle script patterns (remote
+pipe-to-shell, secret access, encoded payloads), publisher change, provenance
+attestation, dormant-package revival; PyPI sdist-only source builds and
+yanked files. Returns risk score 0–100, findings, signals, a `not_tested`
+list of what was not inspected, and a `SAFE` / `CAUTION` / `BLOCK` decision.
+**Honor `BLOCK`: do not install.**
+
 ## Output
 Results are pushed to the dataset and saved as `OUTPUT` in the key-value store.
 
@@ -58,3 +70,4 @@ Define these events in Apify Console (Publication > Monetization > Pay per event
 | `check-package` | Successful package trust check | $0.01 |
 | `check-slopsquat` | Successful slopsquatting batch check | $0.01 |
 | `audit-manifest` | Successful dependency manifest audit | $0.025 |
+| `check-install-risk` | Successful install-time execution risk check | $0.015 |
