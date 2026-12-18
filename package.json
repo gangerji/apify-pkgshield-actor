@@ -1,8 +1,8 @@
 {
   "name": "pkgshield",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
-  "description": "PkgShield Apify Actor: package trust, slopsquatting detection, dependency manifest audit",
+  "description": "PkgShield Apify Actor: package trust, slopsquatting detection, dependency manifest audit, install-time execution risk",
   "main": "src/main.js",
   "scripts": {
     "start": "node src/main.js"

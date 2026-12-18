@@ -5,7 +5,7 @@
         "results": {
             "type": "string",
             "title": "Results",
-            "description": "Result object for the executed mode (check-package, check-slopsquat, or audit-manifest), stored as a single dataset item.",
+            "description": "Result object for the executed mode (check-package, check-slopsquat, audit-manifest, or check-install-risk), stored as a single dataset item.",
             "template": "{{links.apiDefaultDatasetUrl}}/items"
         },
         "output": {
